@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #fbf3e6;
+  --color-paper-deep: #f4e8d4;
+  --color-cream: #fffbf2;
+  --color-kraft: #d9b98c;
+  --color-kraft-deep: #b9925f;
+  --color-ink: #4a3b30;
+  --color-ink-soft: #6b5949;
+  --color-rose: #e59ba8;
+  --color-rose-soft: #f6d7dc;
+  --color-rose-deep: #a9526b;
+  --color-sage: #a8c3a0;
+  --color-sage-soft: #d9e8d0;
+  --color-butter: #e9c46a;
+  --color-butter-soft: #f8e9b8;
+  --color-sky: #a7c7e7;
+  --color-sky-soft: #d3e5f3;
+  --color-lilac: #c7b8e8;
+  --color-lilac-soft: #e4dbf4;
+  --color-desk: #e4d7c3;
+
+  --font-hand: var(--font-caveat);
+  --font-body: var(--font-quicksand);
+  --font-type: var(--font-special-elite);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-desk);
+    background-image:
+      radial-gradient(
+        circle at 12% 8%,
+        rgba(229, 155, 168, 0.16),
+        transparent 30%
+      ),
+      radial-gradient(
+        circle at 88% 22%,
+        rgba(168, 195, 160, 0.18),
+        transparent 34%
+      ),
+      radial-gradient(rgba(74, 59, 48, 0.08) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+    color: var(--color-ink);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-rose);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-rose-deep);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.paper-texture {
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.bob {
+  animation: bob 5.5s ease-in-out infinite;
+}
+
+.bob-slow {
+  animation: bob 9s ease-in-out infinite;
+}
+
+.wiggle.wiggle-slow {
+  animation-duration: 4.2s;
+}
+
+.floaty.floaty-slow {
+  animation-duration: 7.5s;
+}
+
+.twinkle.twinkle-slow {
+  animation-duration: 5.2s;
+}
+
+.sticker-flat {
+  filter: saturate(1.06) drop-shadow(2px 0 0 #fffdf7)
+    drop-shadow(-2px 0 0 #fffdf7) drop-shadow(0 2px 0 #fffdf7)
+    drop-shadow(0 -2px 0 #fffdf7) drop-shadow(0 5px 7px rgba(74, 59, 48, 0.22));
+}
+
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.wiggle {
+  animation: wiggle 2.4s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+.twinkle {
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.16);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
